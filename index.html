@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLU Financial Aid Portal - Student Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: block;
+        }
+
+        .login-header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            border-bottom: 4px solid #e74c3c;
+        }
+
+        .university-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .login-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .login-form {
+            padding: 30px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            background: #c0392b;
+        }
+
+        .security-notice {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .security-notice .lock-icon {
+            color: #27ae60;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #e74c3c;
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .dashboard-content {
+            padding: 25px;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-box strong {
+            color: #856404;
+        }
+
+        .menu-links {
+            display: grid;
+            gap: 15px;
+        }
+
+        .menu-link {
+            display: block;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-link:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .menu-link h3 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .menu-link p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .menu-link.financial-aid {
+            border-left: 4px solid #27ae60;
+        }
+
+        .menu-link.bank-statements {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .logout-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #95a5a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #7f8c8d;
+        }
+
+        /* Bank Statement Styles */
+        .bank-statement {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .statement-header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 4px solid #e74c3c;
+        }
+
+        .statement-content {
+            padding: 25px;
+        }
+
+        .bank-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .bank-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row .label {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .info-row .value {
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .balance-highlight {
+            background: #d4edda;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .balance-highlight .amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .transaction-list {
+            margin: 20px 0;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .transaction-item .description {
+            color: #2c3e50;
+        }
+
+        .transaction-item .amount {
+            font-weight: 600;
+        }
+
+        .transaction-item .amount.credit {
+            color: #27ae60;
+        }
+
+        .transaction-item .amount.debit {
+            color: #e74c3c;
+        }
+
+        .back-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background: #34495e;
+        }
+
+        .prank-notice {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            max-width: 400px;
+            border: 4px solid #e74c3c;
+        }
+
+        .prank-notice h2 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .prank-notice p {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .prank-notice button {
+            padding: 10px 25px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 999;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #e74c3c;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="container">
+        <div class="login-container" id="loginPage">
+            <div class="login-header">
+                <div class="university-logo">🏥</div>
+                <h2>Loma Linda University</h2>
+                <p>Financial Aid Portal - Student Access</p>
+            </div>
+            <div class="login-form">
+                <div class="error-message" id="errorMessage">
+                    ⚠️ Invalid credentials. Please try again.
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username / Student ID</label>
+                        <input type="text" id="username" placeholder="Enter your username or student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="login-button">Sign In to Financial Aid Portal</button>
+                </form>
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px; color: #666;">Authenticating...</p>
+                </div>
+            </div>
+            <div class="security-notice">
+                <span class="lock-icon">🔒</span> Secured by LLU Authentication Services
+                <br>For authorized students only
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div class="dashboard" id="dashboardPage">
+            <div class="dashboard-header">
+                <h2>🏥 LLU Financial Aid Portal</h2>
+                <p>Welcome, <strong id="studentName">Student</strong></p>
+                <p>Academic Year 2026-2027</p>
+            </div>
+            <div class="dashboard-content">
+                <div class="alert-box">
+                    <strong>⚠️ Important Notice:</strong> Your financial aid package for 2026-2027 is now available for review. Please check your awards and bank statements carefully.
+                </div>
+                <div class="menu-links">
+                    <div class="menu-link financial-aid" id="financialAidLink">
+                        <h3>📋 Financial Aid 2026-2027</h3>
+                        <p>View your financial aid package, awards, and disbursement details</p>
+                    </div>
+                    <div class="menu-link bank-statements" id="bankStatementsLink">
+                        <h3>🏦 View Bank Statements</h3>
+                        <p>Access your linked bank account statements and transaction history</p>
+                    </div>
+                </div>
+                <button class="logout-button" onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+
+        <!-- Bank Statement Page -->
+        <div class="bank-statement" id="bankStatementPage">
+            <div class="statement-header">
+                <h2>🏦 Bank Statement</h2>
+                <p>Loma Linda University Federal Credit Union</p>
+                <p>Statement Period: July 2026</p>
+            </div>
+            <div class="statement-content">
+                <div class="bank-info">
+                    <h3>Account Information</h3>
+                    <div class="info-row">
+                        <span class="label">Account Holder:</span>
+                        <span class="value" id="accountHolder">Loading...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Account Number:</span>
+                        <span class="value">**** **** **** 2847</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Account Type:</span>
+                        <span class="value">Student Checking Plus</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Routing Number:</span>
+                        <span class="value">322271627</span>
+                    </div>
+                </div>
+
+                <div class="balance-highlight">
+                    <p style="color: #666; margin-bottom: 10px;">Current Balance</p>
+                    <div class="amount">$247,583.42</div>
+                    <p style="color: #666; margin-top: 10px; font-size: 12px;">*Includes pending financial aid disbursement</p>
+                </div>
+
+                <div class="transaction-list">
+                    <h3 style="margin-bottom: 15px;">Recent Transactions</h3>
+                    <div class="transaction-item">
+                        <span class="description">LLU Financial Aid Disbursement</span>
+                        <span class="amount credit">+$231,450.00</span>
+                    </div>
+                    <div class="transaction-item">
+                        <span class="description">LLU Scholarship Award</span>
+                        <span class="amount credit">+$15,000.00</span>
+                    </div>
+                    <div class="transaction-item">
+                        <span class="description">Campus Bookstore Purchase</span>
+                        <span class="amount debit">-$847.32</span>
+                    </div>
+                    <div class="transaction-item">
+                        <span class="description">Student Housing Payment</span>
+                        <span class="amount debit">-$2,100.00</span>
+                    </div>
+                    <div class="transaction-item">
+                        <span class="description">Meal Plan - Monthly</span>
+                        <span class="amount debit">-$450.00</span>
+                    </div>
+                    <div class="transaction-item">
+                        <span class="description">Interest Payment</span>
+                        <span class="amount credit">+$530.74</span>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 12px; color: #666;">
+                    <p><strong>Disclaimer:</strong> This is a simulated bank statement for educational and entertainment purposes only. No actual financial transactions are represented. LLU Medical School Prank 2026.</p>
+                </div>
+
+                <button class="back-button" onclick="goToDashboard()">← Back to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prank Reveal Popup -->
+    <div class="overlay" id="overlay"></div>
+    <div class="prank-notice" id="prankNotice">
+        <h2>🎉 GOTCHA! 🎉</h2>
+        <p>This is a <strong>PRANK!</strong> You've been punk'd by the LLU Med School Class of 2026!</p>
+        <p style="font-size: 14px;">Don't worry - no real passwords were stored, and that bank balance is as real as our hopes of paying off student loans anytime soon! 😂</p>
+        <p style="font-size: 13px; color: #666;">Welcome to the financial aid reveal game! Your actual aid package awaits...</p>
+        <button onclick="closePrank()">You Got Me! 😅</button>
+    </div>
+
+    <script>
+        // Store the username for personalization
+        let currentStudent = '';
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Show loading spinner
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Simulate authentication delay
+            setTimeout(() => {
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // Accept any credentials for the prank
+                if (username && password) {
+                    currentStudent = username;
+                    document.getElementById('studentName').textContent = username;
+                    document.getElementById('accountHolder').textContent = username;
+                    
+                    // Hide login, show dashboard
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('dashboardPage').style.display = 'block';
+                    
+                    // Clear form
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                } else {
+                    document.getElementById('errorMessage').style.display = 'block';
+                }
+            }, 2000);
+        });
+
+        // Financial Aid link - show prank reveal
+        document.getElementById('financialAidLink').addEventListener('click', function() {
+            showPrankReveal();
+        });
+
+        // Bank Statements link - show bank statement
+        document.getElementById('bankStatementsLink').addEventListener('click', function() {
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('bankStatementPage').style.display = 'block';
+            document.getElementById('accountHolder').textContent = currentStudent || 'Student';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+
+        // Go back to dashboard from bank statement
+        function goToDashboard() {
+            document.getElementById('bankStatementPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // Show prank reveal popup
+        function showPrankReveal() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('prankNotice').style.display = 'block';
+        }
+
+        // Close prank reveal popup
+        function closePrank() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('prankNotice').style.display = 'none';
+        }
+
+        // Logout function
+        function logout() {
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('bankStatementPage').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            currentStudent = '';
+            window.scrollTo(0, 0);
+        }
+
+        // Allow clicking overlay to close prank notice
+        document.getElementById('overlay').addEventListener('click', closePrank);
+
+        // Prevent actual form submission to nowhere
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            return false;
+        });
+    </script>
+</body>
+</html>
